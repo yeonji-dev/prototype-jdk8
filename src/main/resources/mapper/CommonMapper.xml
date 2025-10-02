@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mqnic.prototype8.common.mapper.CommonMapper">
+    <insert id="insertFile">
+        insert into attfl_mgmt
+            (attfl_id, mgmt_type, use_yn, rgst_dttm)
+        values (#{attflId}, #{mgmtType}, 'Y', now())
+    </insert>
+
+    <insert id="insertFileDetail">
+        insert into attfl_mgmt_detl
+        (attfl_id, attfl_seq, file_mgmt_type, file_mgmt_detl_type, file_save_path, save_file_nm, ortx_file_nm, file_mg,
+         file_type_info, attfl_istc, use_yn, rgst_dttm)
+        values (
+                   #{attflId},
+                   (select coalesce(max(attfl_seq), 0) + 1 as attfl_seq from attfl_mgmt_detl),
+                   #{fileMgmtType},
+                   #{fileMgmtDetlType},
+                   #{fileSavePath},
+                   #{saveFileNm},
+                   #{ortxFileNm},
+                   #{fileMg},
+                   #{fileTypeInfo},
+                   #{attflIstc},
+                   'Y',
+                   now()
+               )
+    </insert>
+
+    <select id="selectNewAttflId" resultType="String">
+        WITH max_file_id AS (
+            SELECT MAX(CAST(SUBSTRING(attfl_id, 4) AS INTEGER)) AS max_sequence_number
+            FROM attfl_mgmt
+            WHERE attfl_id LIKE #{mgmtType} || '%'
+        )
+        SELECT
+            #{mgmtType} || LPAD(COALESCE((SELECT max_sequence_number + 1 FROM max_file_id), 1)::text, 10, '0') AS attflId
+    </select>
+
+
+    <select id="selectFileByAttflId" resultType="com.mqnic.prototype8.common.domain.FileVO">
+        select attfl_id as attflId,
+               mgmt_type as mgmtType,
+               use_yn as useYn,
+               rgst_dttm as rgstDttm
+        from attfl_mgmt
+        where attfl_id = #{attflId} and use_yn = 'Y'
+    </select>
+
+
+    <select id="selectFileDetailsByAttflId" resultType="com.mqnic.prototype8.common.domain.FileDetailVO">
+        select attfl_id as attflId,
+               attfl_seq as attflSeq,
+               file_mgmt_type as fileMgmtType,
+               file_mgmt_detl_type as fileMgmtDetlType,
+               file_save_path as fileSavePath,
+               save_file_nm as saveFileNm,
+               ortx_file_nm as ortxFileNm,
+               file_mg as fileMg,
+               file_type_info as fileTypeInfo,
+               attfl_istc as attflIstc,
+               use_yn as useYn,
+               rgst_dttm as rgstDttm
+        from attfl_mgmt_detl
+        where attfl_id = #{attflId}
+          and use_yn = 'Y'
+        order by attfl_seq asc
+    </select>
+
+    <select id="selectFileNmAndPath" resultType="com.mqnic.prototype8.common.domain.FileDetailVO">
+        select attfl_id as attflId,
+               attfl_seq as attflSeq,
+               file_mgmt_type as fileMgmtType,
+               file_mgmt_detl_type as fileMgmtDetlType,
+               file_save_path as fileSavePath,
+               save_file_nm as saveFileNm,
+               ortx_file_nm as ortxFileNm,
+               file_mg as fileMg,
+               file_type_info as fileTypeInfo,
+               attfl_istc as attflIstc,
+               use_yn as useYn,
+               rgst_dttm as rgstDttm
+        from attfl_mgmt_detl
+        where attfl_id = #{attflId} and attfl_seq = #{attflSeq}
+        order by attfl_seq asc
+    </select>
+
+    <delete id="deleteFile">
+        delete from attfl_mgmt
+        where attfl_id = #{attflId}
+    </delete>
+
+    <delete id="deleteFileDetail">
+        delete from attfl_mgmt_detl
+        where attfl_id = #{attflId} and attfl_seq = #{attflSeq}
+    </delete>
+
+    <select id="getLocalWeather" resultType="com.mqnic.prototype8.common.domain.WeatherVO">
+        SELECT
+            region_code as regionCode,
+            weather_code as weatherCode,
+            recorded_at as recordedAt
+        FROM weather_info
+        where region_code = #{regionCode}
+    </select>
+
+    <select id="getHeaderMenu" resultType="com.mqnic.prototype8.common.domain.menu.NewMenuVO">
+        SELECT
+            child.menu_id as menuId,
+            child.menu_name as menuName,
+            child.url as url,
+            child.url AS fullUrl
+        FROM MENU_NEW child
+                 LEFT JOIN MENU_NEW parent ON child.parent_id = parent.menu_id
+        WHERE child.parent_id = #{parentId} and child.is_used = true
+    </select>
+
+    <select id="getSidebarMenu" resultType="com.mqnic.prototype8.common.domain.menu.NewMenuVO">
+        SELECT
+            menu_id as menuId,
+            menu_name as menuName,
+            url as url,
+            parent_id as parentId,
+            level as level
+        FROM MENU_NEW
+        WHERE parent_id = #{parentId}
+           OR parent_id IN (SELECT menu_id FROM MENU_NEW WHERE parent_id = #{parentId})
+    </select>
+
+
+    <select id="getAllMenu" resultType="com.mqnic.prototype8.common.domain.menu.NewMenuVO">
+        SELECT
+            menu_id as menuId,
+            menu_name as menuName,
+            url as url,
+            parent_id as parentId,
+            level as level
+        FROM MENU_NEW
+        where is_used = true
+    </select>
+
+
+    <select id="getAllMenuByDB" resultType="com.mqnic.prototype8.common.domain.menu.NewMenuVO">
+        SELECT
+            menu_id as menuId,
+            menu_name as menuName,
+            url as url,
+            parent_id as parentId,
+            level as level
+            FROM MENU_NEW
+        where is_used = true
+    </select>
+
+    <select id="getAllMenuByLevel" resultType="com.mqnic.prototype8.common.domain.menu.NewMenuVO" parameterType="String">
+        SELECT
+            menu_id as menuId,
+            menu_name as menuName,
+            url as url,
+            parent_id as parentId,
+            level as level
+        FROM MENU_NEW
+        where is_used = true and level = #{level}
+    </select>
+
+    <select id="getFavoritMenus" resultType="com.mqnic.prototype8.common.domain.menu.FavoritMenuVO">
+        SELECT
+             menu_id as menuId
+            ,user_id as userId
+            ,order_index as orderIndex
+        FROM FAVORITE_MENU
+        WHERE user_id = #{userId}
+        ORDER BY CAST(order_index AS INT)
+    </select>
+
+    <delete id="deleteFavoriteMenus">
+        DELETE FROM FAVORITE_MENU
+        WHERE user_id = #{userId}
+    </delete>
+
+    <insert id="insertFavoriteMenus">
+        <foreach collection="favoritMenuList" item="favoritMenu" index="index" separator=";">
+            INSERT INTO FAVORITE_MENU (menu_id, user_id, order_index)
+            VALUES (#{favoritMenu.menuId}, #{favoritMenu.userId}, #{favoritMenu.orderIndex})
+        </foreach>
+    </insert>
+
+
+
+</mapper>

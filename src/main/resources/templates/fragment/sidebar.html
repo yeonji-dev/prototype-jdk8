@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html
+  lang="kr"
+  xmlns:th="https://www.thymeleaf.org"
+  xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5"
+  xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+>
+  <script
+    th:nonce="${nonce}"
+    th:src="@{/webjars/jquery/jquery.min.js}"
+  ></script>
+  <script th:inline="javascript"></script>
+  <script th:inline="javascript">
+    $(document).ready(function () {
+      getMenuCode(0);
+    });
+  </script>
+
+  <div id="sidebar" th:fragment="sidebarFragment" class="menu p-4">
+    <!-- 메인 메뉴 -->
+    <div class="mb-6">
+      <h3 class="text-lg font-semibold text-gray-800 mb-4">메뉴</h3>
+      <nav class="space-y-2">
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-home w-5 mr-3"></i>
+          홈
+        </a>
+        <a
+          href="/prototype1-1"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-list w-5 mr-3"></i>
+          프로토타입 목록
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-plus w-5 mr-3"></i>
+          프로토타입 등록
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-search w-5 mr-3"></i>
+          검색
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-chart-bar w-5 mr-3"></i>
+          통계
+        </a>
+      </nav>
+    </div>
+
+    <!-- 도움말 -->
+    <div class="border-t border-gray-200 pt-4">
+      <h4 class="text-sm font-medium text-gray-600 mb-3">도움말</h4>
+      <nav class="space-y-2">
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-question-circle w-5 mr-3"></i>
+          사용 가이드
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-envelope w-5 mr-3"></i>
+          문의하기
+        </a>
+        <a
+          href="#"
+          class="flex items-center px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-info-circle w-5 mr-3"></i>
+          버전 정보
+        </a>
+      </nav>
+    </div>
+  </div>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html
+  lang="kr"
+  xmlns:th="https://www.thymeleaf.org"
+  xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+  xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout/default_layout}"
+>
+  <head>
+    <title>프로토타입</title>
+    <script th:src="@{/js/prototype/prototypeCommon.js}"></script>
+    <script th:src="@{/js/prototype/prototype.js}"></script>
+    <style></style>
+  </head>
+  <div layout:fragment="content" class="bg-white">
+    <div class="p-6">
+      <!-- 페이지 제목 -->
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">프로토타입</h1>
+      </div>
+
+      <!-- 검색 및 필터 영역 -->
+      <div class="bg-gray-50 rounded-lg p-4 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <!-- 전체 건수 및 페이지당 표시 수 -->
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-600"
+              >전체 <strong class="text-gray-900" id="totalCount">0</strong> 건</span
+            >
+            <select
+              name="perPageNum"
+              id="perPageNum"
+              class="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+            >
+              <option value="-1">전체</option>
+              <option value="10" selected>10</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+
+          <!-- 검색 영역 -->
+          <div class="flex items-center space-x-2">
+            <select
+              name="keyfield"
+              class="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-500"
+            >
+              <option value="all">전체</option>
+              <option value="type1">type1</option>
+              <option value="type2">type2</option>
+              <option value="type3">type3</option>
+            </select>
+            <input
+              id="key"
+              name="keyword"
+              type="text"
+              title="검색어"
+              class="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-500 w-48"
+              placeholder="검색어를 입력하세요"
+            />
+            <button
+              onclick="prototype.search()"
+              class="px-4 py-2 bg-sky-400 text-white rounded-md hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 transition-colors"
+            >
+              검색
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 액션 버튼 영역 -->
+      <div class="flex justify-end mb-6">
+        <button
+          onclick="prototype.downloadExcel()"
+          class="px-4 py-2 bg-sky-400 text-white rounded-md hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 transition-colors"
+        >
+          엑셀 다운로드
+        </button>
+      </div>
+
+      <!-- Grid 영역 -->
+      <div id="statsGrid"></div>
+      <div id="statsPagination"></div>
+
+      <!-- 하단 버튼 영역 -->
+      <div class="flex justify-end">
+        <button
+          id="btn_register"
+          class="px-6 py-3 bg-sky-400 text-white rounded-md hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 transition-colors font-medium"
+        >
+          등록
+        </button>
+      </div>
+    </div>
+  </div>
+</html>

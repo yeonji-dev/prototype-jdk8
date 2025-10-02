@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="kr"
+      xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/home_layout}">
+<head>
+    <title>프로토타입</title>
+    <link rel="stylesheet" th:href="@{/css/home/home.css}">
+    <script th:src="@{/js/home/home.js}"></script>
+</head>
+<div class="cont_box" layout:fragment="content">
+
+    <div class="navi">
+    </div>
+    <div class="cont">
+        <div class="tb_cont">
+            <span class="tb_txt">
+            </span>
+            <div id="info-container">
+                <div class="accident-info">사고 정보 1</div>
+                <div class="accident-info">사고 정보 2</div>
+                <div class="accident-info">사고 정보 3</div>
+            </div>
+
+            <div id="container">
+                <div class="container">
+                    운영현황
+                    <div class="btn-group">
+                        <button>VMS</button>
+                        <button>LCS</button>
+                        <button>DSRC</button>
+                        <button>긴급전화</button>
+                        <button>진입차단표지</button>
+                    </div>
+                </div>
+                <div class="container">본부별 관제현황</div>
+                <div class="notice-container">
+                    <div class="btn-group">
+                        <button>공지사항</button>
+                        <button>자료실</button>
+                        <button>의견수렴</button>
+                    </div>
+                    <div id="notice_list" class="notice-list">
+                        <a href="#">공지사항 1</a>
+                        <a href="#">공지사항 2</a>
+                        <a href="#">공지사항 3</a>
+                    </div>
+                </div>
+                <div class="container">상황이력</div>
+                <div class="container">통계</div>
+                <div class="card-container">
+                    <p>카드 뉴스</p>
+                    <button class="prev">&lt;</button> <!-- 이전 버튼 -->
+                    <button class="next">&gt;</button> <!-- 다음 버튼 -->
+                    <img th:src="@{images/common/weather_sunny.png}" class="card-image" alt="카드뉴스">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button">교통분석지원</button>
+                <button type="button">교통예보</button>
+                <button type="button">교통상황관리(원클릭)</button>
+                <button type="button">도로통합플랫폼</button>
+                <button type="button">영업정보 시스템</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+</html>

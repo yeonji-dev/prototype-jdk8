@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html
+  lang="ko-KR"
+  xmlns:th="https://www.thymeleaf.org"
+  xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+>
+  <head>
+    <title layout:title-pattern="$LAYOUT_TITLE : $CONTENT_TITLE"></title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="stylesheet" th:href="@{/webjars/jquery-ui/jquery-ui.css}" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      th:href="@{/apple-touch-icon.png}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      th:href="@{/favicon-32x32.png}"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      th:href="@{/favicon-16x16.png}"
+    />
+
+    <link rel="stylesheet" th:href="@{/css/tui-grid/tui-pagination.css}" />
+    <link rel="stylesheet" th:href="@{/css/tui-grid/tui-grid.css}" />
+
+    <script th:src="@{/webjars/mustache/mustache.min.js}"></script>
+    <script
+      th:nonce="${nonce}"
+      th:src="@{/webjars/jquery/jquery.min.js}"
+    ></script>
+    <script th:src="@{/webjars/jquery-blockui/jquery.blockUI.js}"></script>
+    <script th:src="@{/webjars/jquery-ui/jquery-ui.js}"></script>
+    <script th:nonce="${nonce}" th:src="@{/js/common/common.js}"></script>
+    <!--        <script th:src="@{/js/common/header-statistics.js}"></script>-->
+    <!--        <script th:src="@{/js/common/sidebar-statistics.js}"></script>-->
+    <!--        <script th:src="@{/js/common/header.js}"></script>-->
+    <script th:src="@{/js/lib/tui-grid/tui-pagination.js}"></script>
+    <script th:src="@{/js/lib/tui-grid/tui-grid.js}"></script>
+    <script th:src="@{/js/common/gridUtil.js}"></script>
+    <script th:src="@{https://cdn.tailwindcss.com}"></script> <!-- 작업시 삭제 후 퍼블리싱 적용-->
+    <script th:src="@{/js/lib/echart/echarts.min.js}"></script>
+
+  </head>
+  <body class="bg-gray-100 h-screen">
+    <div
+      id="header"
+      th:replace="~{fragment/header :: headerFragment}"
+      class="w-full flex-shrink-0"
+    ></div>
+
+    <div id="contents" class="flex flex-row">
+      <!-- 사이드바 영역 -->
+      <div class="w-80 bg-gray-50 border-r border-gray-200 flex-shrink-0">
+        <div
+          id="sidebar"
+          th:replace="~{fragment/sidebar :: sidebarFragment}"
+        ></div>
+      </div>
+
+      <!-- 콘텐츠 영역 -->
+      <div class="flex-1 bg-white p-6">
+        <div layout:fragment="content"></div>
+      </div>
+    </div>
+
+    <div
+      id="footer"
+      th:replace="~{fragment/footer :: footerFragment}"
+      class="bg-white text-center py-4 shadow-inner"
+    ></div>
+
+    <div th:replace="~{fragment/template :: templateFragment}"></div>
+    <div th:replace="~{fragment/authTemplate :: authTemplateFragment}"></div>
+    <div
+      th:replace="~{fragment/homepageTemplate :: homepageTemplateFragment}"
+    ></div>
+  </body>
+</html>

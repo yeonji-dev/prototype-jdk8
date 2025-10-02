@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="kr"
+      xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout">
+
+<script th:nonce="${nonce}" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script th:inline="javascript">
+</script>
+<script th:inline="javascript">$(document).ready(function (){getLeftSideButton(0);});</script>
+<style>
+
+</style>
+
+<div id="sidebar" th:fragment="sidebarFragment" class="menu">
+    <section class="member-info">
+        <div class="info-box">
+            <p id="user-info"><strong>홍길동</strong>(개발팀)</p>
+            <span id="countdown-timer"></span>
+            <div class="button-group">
+                <a href="#" class="extend-session">로그인 연장</a>
+                <a href="/logout" class="logout-button">로그아웃</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="work-system">
+        <h2>업무시스템</h2>
+        <div id="work-system-buttons" class="button-grid">
+            <button type="button">버튼1</button>
+            <button type="button">버튼2</button>
+            <button type="button">버튼3</button>
+            <button type="button">버튼4</button>
+        </div>
+    </section>
+
+    <section class="favorite-menu">
+        <div class="menu-header">
+            <h2>즐겨찾는 메뉴</h2>
+            <button type="button" class="settings-button" onclick="openSettingsPopup()">⚙️ 설정</button>
+        </div>
+        <div id="favorits-buttons" class="button-grid-favorits">
+            <button type="button">메뉴 1</button>
+            <button type="button">메뉴 2</button>
+            <button type="button">메뉴 3</button>
+            <button type="button">메뉴 4</button>
+            <button type="button">메뉴 5</button>
+            <button type="button">메뉴 6</button>
+            <button type="button">메뉴 7</button>
+            <button type="button">메뉴 8</button>
+            <button type="button">메뉴 9</button>
+        </div>
+    </section>
+
+    <!-- 팝업 -->
+    <div id="settings-popup" class="popup">
+        <div class="popup-content">
+            <span class="close-button" onclick="closeSettingsPopup()">&times;</span>
+            <h3>즐겨찾기 설정</h3>
+
+            <!-- 드래그앤드롭 영역 -->
+            <div class="popup-container">
+                <div id="left-panel" class="panel">
+                    <h4>메뉴 목록</h4>
+                    <div id="left-panel-favorits" class="button-container">
+                        <button class="draggable" draggable="true">메뉴1</button>
+                        <button class="draggable" draggable="true">메뉴2</button>
+                        <button class="draggable" draggable="true">메뉴3</button>
+                        <button class="draggable" draggable="true">메뉴4</button>
+                        <button class="draggable" draggable="true">메뉴5</button>
+                    </div>
+                </div>
+                <div id="right-panel" class="panel dropzone">
+                    <h4>즐겨찾기 목록</h4>
+                    <div id="right-panel-favorits" class="button-container">
+                    </div>
+                </div>
+            </div>
+            <div>
+                <button id="save-button" class="save-button" onclick="saveAction()">저장</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+</html>

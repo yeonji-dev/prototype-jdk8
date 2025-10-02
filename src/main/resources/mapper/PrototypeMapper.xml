@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mqnic.prototype8.prototype.mapper.PrototypeMapper">
+    <sql id="PROTOTYPE_SQL">
+        SELECT id, title, content, attflId, CREATED_AT as createdAt
+        FROM board
+    </sql>
+
+    <select id="getPrototypeListCnt" resultType="int"
+            parameterType="com.mqnic.prototype8.common.domain.PageRequestDTO">
+        SELECT COUNT(*)
+        FROM(<include refid="PROTOTYPE_SQL"/>) prots
+    </select>
+
+    <select id="getPrototype" resultType="com.mqnic.prototype8.prototype.domain.PrototypeVO"
+            parameterType="com.mqnic.prototype8.common.domain.PageVO">
+        SELECT *
+        FROM(<include refid="PROTOTYPE_SQL"/>) prots
+        WHERE prots.id = #{bno}
+    </select>
+
+
+    <select id="getPrototypeList" resultType="com.mqnic.prototype8.prototype.domain.PrototypeVO"
+            parameterType="com.mqnic.prototype8.common.domain.PageRequestDTO">
+        SELECT *
+        FROM(<include refid="PROTOTYPE_SQL"/>) prots
+        order by prots.id desc LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <insert id="registerPrototype" parameterType="com.mqnic.prototype8.prototype.domain.PrototypeVO">
+        INSERT INTO board (title, content, attflId)
+        VALUES (#{title}, #{content}, #{attflId})
+    </insert>
+
+    <select id="getPrototypeListExcel" resultType="com.mqnic.prototype8.prototype.domain.PrototypeVO"
+            parameterType="com.mqnic.prototype8.common.domain.PageRequestDTO" fetchSize="1000">
+        SELECT *
+        FROM(<include refid="PROTOTYPE_SQL"/>)
+        order by id desc
+    </select>
+
+    <insert id="registerPrototypeData" parameterType="com.mqnic.prototype8.prototype.domain.PrototypeExcelUploadVO">
+        INSERT INTO board (title, content) VALUES (#{title}, #{content});
+    </insert>
+
+    <update id="modifyPrototype" parameterType="com.mqnic.prototype8.prototype.domain.PrototypeVO">
+        UPDATE board
+        SET
+            title = #{title},
+            content = #{content},
+            attflid = #{attflId}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deletePrototype" parameterType="String">
+        DELETE FROM board WHERE id = #{id}
+    </delete>
+
+</mapper>
