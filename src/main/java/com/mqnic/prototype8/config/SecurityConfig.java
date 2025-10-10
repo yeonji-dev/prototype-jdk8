@@ -45,12 +45,16 @@ public class SecurityConfig {
                 .csrf().disable()
                 .authorizeHttpRequests(auth -> auth
                         .antMatchers("/h2-console/**").permitAll() // H2 Console 허용
+                        .antMatchers("/login").permitAll() // 로그인 페이지 허용
+                        .antMatchers("/css/**", "/js/**", "/images/**", "/webjars/**").permitAll() // 정적 리소스 허용
                         .anyRequest().authenticated() // 그 외 요청은 인증 필요
                 )
                 .headers()
                 .frameOptions().disable()
                 .and()
-                .formLogin(withDefaults()) // 기본 로그인 폼 사용
+                .formLogin() // 기본 로그인 폼 사용
+                .loginPage("/login") // 로그인 페이지 설정
+                .and()
                 .addFilterBefore(cookieAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // 로그인 시에만 세션 생성
